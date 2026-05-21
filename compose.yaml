@@ -2,27 +2,17 @@ services:
   opencode:
     build: .
     image: ${USER}_opencode
-    environment:
-      HTTP_PROXY: ${USER}_vpnproxy:3128
-      HTTPS_PROXY: ${USER}_vpnproxy:3128
-      http_proxy: ${USER}_vpnproxy:3128
-      https_proxy: ${USER}_vpnproxy:3128
-      NO_PROXY: localhost,127.0.0.1
+    network_mode: container:${USER}_vpnproxy
     container_name: ${USER}_opencode
     volumes:
       - "/mnt:/mnt"
       - "./opencode_sessions:/root/.local/share/opencode"
-    networks:
-      - proxy_net_vpn
+      - "./claude_sessions:/root/.claude/"
+        #    networks:
+        #      - proxy_net_vpn
     deploy:
       resources:
         limits:
           cpus: 8.0
           memory: 16G
-
-networks:
-  proxy_net_vpn:
-    name: ${USER}_net_vpnproxy
-    external: true
-
 

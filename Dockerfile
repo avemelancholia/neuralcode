@@ -8,5 +8,6 @@ ENV PATH="/home/linuxbrew/.linuxbrew/bin:${PATH}"
 
 RUN brew install anomalyco/tap/opencode
 RUN brew install --cask claude-code
+RUN brew install --cask codex
 
 CMD ["tail", "-f", "/dev/null"]

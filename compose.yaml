@@ -8,8 +8,6 @@ services:
       - "/mnt:/mnt"
       - "./opencode_sessions:/root/.local/share/opencode"
       - "./claude_sessions:/root/.claude/"
-        #    networks:
-        #      - proxy_net_vpn
     deploy:
       resources:
         limits:
